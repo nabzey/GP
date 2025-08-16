@@ -1,6 +1,6 @@
 import { EtatGlobal } from "./EtatGlobal";
 export class Cargaison {
-    constructor(id, numero, poidsMax, typeCargaison, lieu_depart, lieu_arriver, distance, date_depart, date_arrivee) {
+    constructor(id, numero, poidsMax, typeCargaison, lieu_depart, lieu_arriver, distance, date_depart, date_arrivee, statut, etatCargaison, transporteur, prixParKg, description, dateCreation) {
         this.colis = [];
         this.id = id;
         this.numero = numero;
@@ -14,6 +14,12 @@ export class Cargaison {
         this.etatGlobal = EtatGlobal.OUVERT;
         this.prix = 0;
         this.etatAvancement = "en_attente";
+        this.statut = statut;
+        this.etatCargaison = etatCargaison;
+        this.transporteur = transporteur;
+        this.prixParKg = prixParKg;
+        this.description = description;
+        this.dateCreation = dateCreation;
     }
     addColis(colis) {
         if (this.etatGlobal === EtatGlobal.OUVERT) {
@@ -58,42 +64,80 @@ export class Cargaison {
             body: JSON.stringify(data)
         });
     }
+    // Récupérer la liste des cargaisons via l'API PHP
+    static async listerCargaisonsAPI() {
+        const response = await fetch('/api/cargaisons');
+        const result = await response.json();
+        if (!result.success)
+            throw new Error(result.message);
+        return result.data.map((c) => new Cargaison(c.id, c.numero || c.id, c.poidsMax, c.type || c.typeCargaison, c.origine || c.lieu_depart, c.destination || c.lieu_arriver, c.distance || 0, new Date(c.dateDepart || c.date_depart), new Date(c.dateArrivee || c.date_arrivee)));
+    }
+    // Créer une nouvelle cargaison via l'API PHP
+    static async creerCargaisonAPI(data) {
+        const response = await fetch('/api/cargaisons', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!result.success)
+            throw new Error(result.message);
+        const c = result.data;
+        return new Cargaison(c.id, c.numero || c.id, c.poidsMax, c.type || c.typeCargaison, c.origine || c.lieu_depart, c.destination || c.lieu_arriver, c.distance || 0, new Date(c.dateDepart || c.date_depart), new Date(c.dateArrivee || c.date_arrivee));
+    }
+    // Mettre à jour une cargaison via l'API PHP
+    static async updateCargaisonAPI(data) {
+        const response = await fetch('/api/cargaisons', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!result.success)
+            throw new Error(result.message);
+        const c = result.data;
+        return new Cargaison(c.id, c.numero || c.id, c.poidsMax, c.type || c.typeCargaison, c.origine || c.lieu_depart, c.destination || c.lieu_arriver, c.distance || 0, new Date(c.dateDepart || c.date_depart), new Date(c.dateArrivee || c.date_arrivee));
+    }
+    // Méthode pour filtrer les cargaisons
+    static filtrerCargaisons(cargaisons, code, type, etat) {
+        code = code.toLowerCase();
+        return cargaisons.filter(cargaison => {
+            const matchCode = cargaison.numero.toLowerCase().includes(code);
+            const matchType = !type || cargaison.typeCargaison === type;
+            const matchEtat = !etat || cargaison.etatAvancement === etat;
+            return matchCode && matchType && matchEtat;
+        });
+    }
+    // Méthode pour créer une nouvelle cargaison
+    static creerNouvelleCargaison(data, cargaisons) {
+        const nouvelleCargaison = new Cargaison(data.id, data.numero, data.poidsMax, data.typeCargaison, data.lieu_depart, data.lieu_arriver, data.distance, new Date(data.date_depart), new Date(data.date_arrivee));
+        nouvelleCargaison.etatGlobal = EtatGlobal.OUVERT;
+        nouvelleCargaison.etatAvancement = "en_attente";
+        nouvelleCargaison.prix = 0;
+        cargaisons.push(nouvelleCargaison);
+        return nouvelleCargaison;
+    }
+    // Méthode pour voir les détails d'une cargaison
+    static getDetails(cargaison) {
+        return {
+            numero: cargaison.numero,
+            typeCargaison: cargaison.typeCargaison,
+            poidsMax: cargaison.poidsMax,
+            distance: cargaison.distance,
+            prix: cargaison.prix,
+            etatAvancement: cargaison.etatAvancement,
+            etatGlobal: cargaison.etatGlobal,
+            lieu_depart: cargaison.lieu_depart,
+            lieu_arriver: cargaison.lieu_arriver,
+            date_depart: cargaison.date_depart,
+            date_arrivee: cargaison.date_arrivee,
+            colis: cargaison.colis
+        };
+    }
     updatePrix() {
         this.prix = this.colis.reduce((total, c) => total + c.getPrix(), 0);
     }
     getPrix() {
         return this.prix;
     }
-    
 }
-
-// Code global à placer après la classe
-async function afficherListeCargaisons() {
-    try {
-        const response = await fetch('/db.json');
-        if (!response.ok) throw new Error('Erreur HTTP: ' + response.status);
-        const data = await response.json();
-        const cargaisons = data.cargaisons;
-        const tableBody = document.querySelector('#cargaison-table-body');
-        if (!tableBody) return;
-        tableBody.innerHTML = '';
-        cargaisons.forEach(cargaison => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td>${cargaison.numero}</td>
-                <td>${cargaison.typeCargaison}</td>
-                <td>${cargaison.poidsMax} kg</td>
-                <td>${cargaison.lieu_depart} → ${cargaison.lieu_arriver}</td>
-                <td>${cargaison.distance} km</td>
-                <td>${cargaison.etatAvancement}</td>
-                <td>${cargaison.etatGlobal}</td>
-                <td>${cargaison.prix.toLocaleString('fr-FR')} F</td>
-            `;
-            tableBody.appendChild(row);
-        });
-    } catch (error) {
-        console.error('Erreur lors de la récupération des cargaisons:', error);
-    }
-}
-
-document.addEventListener('DOMContentLoaded', afficherListeCargaisons);

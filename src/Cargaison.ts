@@ -17,7 +17,31 @@ export class Cargaison {
     private date_arrivee: Date;
     private colis: Colis[] = [];
 
-    constructor(id: number, numero: string, poidsMax: number, typeCargaison: TypeCargaison, lieu_depart: string, lieu_arriver: string, distance: number, date_depart: Date, date_arrivee: Date) {
+    // Ajout des propriétés pour API PHP
+    private statut?: string;
+    private etatCargaison?: string;
+    private transporteur?: string;
+    private prixParKg?: number;
+    private description?: string;
+    private dateCreation?: Date;
+
+    constructor(
+        id: number,
+        numero: string,
+        poidsMax: number,
+        typeCargaison: TypeCargaison,
+        lieu_depart: string,
+        lieu_arriver: string,
+        distance: number,
+        date_depart: Date,
+        date_arrivee: Date,
+        statut?: string,
+        etatCargaison?: string,
+        transporteur?: string,
+        prixParKg?: number,
+        description?: string,
+        dateCreation?: Date
+    ) {
         this.id = id;
         this.numero = numero;
         this.poidsMax = poidsMax;
@@ -30,6 +54,12 @@ export class Cargaison {
         this.etatGlobal = EtatGlobal.OUVERT;
         this.prix = 0;
         this.etatAvancement = "en_attente";
+        this.statut = statut;
+        this.etatCargaison = etatCargaison;
+        this.transporteur = transporteur;
+        this.prixParKg = prixParKg;
+        this.description = description;
+        this.dateCreation = dateCreation;
     }
 
     public addColis(colis: Colis) {
@@ -80,6 +110,119 @@ export class Cargaison {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)
         });
+    }
+
+    // Récupérer la liste des cargaisons via l'API PHP
+    static async listerCargaisonsAPI(): Promise<Cargaison[]> {
+        const response = await fetch('/api/cargaisons');
+        const result = await response.json();
+        if (!result.success) throw new Error(result.message);
+        return result.data.map((c: any) => new Cargaison(
+            c.id,
+            c.numero || c.id,
+            c.poidsMax,
+            c.type || c.typeCargaison,
+            c.origine || c.lieu_depart,
+            c.destination || c.lieu_arriver,
+            c.distance || 0,
+            new Date(c.dateDepart || c.date_depart),
+            new Date(c.dateArrivee || c.date_arrivee)
+        ));
+    }
+
+    // Créer une nouvelle cargaison via l'API PHP
+    static async creerCargaisonAPI(data: any): Promise<Cargaison> {
+        const response = await fetch('/api/cargaisons', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!result.success) throw new Error(result.message);
+        const c = result.data;
+        return new Cargaison(
+            c.id,
+            c.numero || c.id,
+            c.poidsMax,
+            c.type || c.typeCargaison,
+            c.origine || c.lieu_depart,
+            c.destination || c.lieu_arriver,
+            c.distance || 0,
+            new Date(c.dateDepart || c.date_depart),
+            new Date(c.dateArrivee || c.date_arrivee)
+        );
+    }
+
+    // Mettre à jour une cargaison via l'API PHP
+    static async updateCargaisonAPI(data: any): Promise<Cargaison> {
+        const response = await fetch('/api/cargaisons', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!result.success) throw new Error(result.message);
+        const c = result.data;
+        return new Cargaison(
+            c.id,
+            c.numero || c.id,
+            c.poidsMax,
+            c.type || c.typeCargaison,
+            c.origine || c.lieu_depart,
+            c.destination || c.lieu_arriver,
+            c.distance || 0,
+            new Date(c.dateDepart || c.date_depart),
+            new Date(c.dateArrivee || c.date_arrivee)
+        );
+    }
+
+    // Méthode pour filtrer les cargaisons
+    static filtrerCargaisons(cargaisons: Cargaison[], code: string, type: string, etat: string): Cargaison[] {
+        code = code.toLowerCase();
+        return cargaisons.filter(cargaison => {
+            const matchCode = cargaison.numero.toLowerCase().includes(code);
+            const matchType = !type || cargaison.typeCargaison === type;
+            const matchEtat = !etat || cargaison.etatAvancement === etat;
+            return matchCode && matchType && matchEtat;
+        });
+    }
+
+    // Méthode pour créer une nouvelle cargaison
+    static creerNouvelleCargaison(data: any, cargaisons: Cargaison[]): Cargaison {
+        const nouvelleCargaison = new Cargaison(
+            data.id,
+            data.numero,
+            data.poidsMax,
+            data.typeCargaison,
+            data.lieu_depart,
+            data.lieu_arriver,
+            data.distance,
+            new Date(data.date_depart),
+            new Date(data.date_arrivee)
+        );
+        nouvelleCargaison.etatGlobal = EtatGlobal.OUVERT;
+        nouvelleCargaison.etatAvancement = "en_attente";
+        nouvelleCargaison.prix = 0;
+        cargaisons.push(nouvelleCargaison);
+        return nouvelleCargaison;
+    }
+
+    // Méthode pour voir les détails d'une cargaison
+    static getDetails(cargaison: Cargaison): any {
+        return {
+            numero: cargaison.numero,
+            typeCargaison: cargaison.typeCargaison,
+            poidsMax: cargaison.poidsMax,
+            distance: cargaison.distance,
+            prix: cargaison.prix,
+            etatAvancement: cargaison.etatAvancement,
+            etatGlobal: cargaison.etatGlobal,
+            lieu_depart: cargaison.lieu_depart,
+            lieu_arriver: cargaison.lieu_arriver,
+            date_depart: cargaison.date_depart,
+            date_arrivee: cargaison.date_arrivee,
+            colis: cargaison.colis
+        };
     }
 
     private updatePrix() {
