@@ -225,6 +225,51 @@ export class Cargaison {
         };
     }
 
+    /**
+     * Calcule le prix d'un colis selon les règles métier
+     * @param typeProduit Type du produit ("Produit Alimentaire", "Produit Chimique", "Produit Matériel", etc.)
+     * @param typeCargaison Type de la cargaison ("maritime", "aerienne", "routiere")
+     * @param poids Poids du colis (kg)
+     * @param distance Distance du trajet (km)
+     * @param degreToxicite (optionnel) Degré de toxicité pour les produits chimiques
+     * @param natureMateriel (optionnel) "fragile" ou "incassable" pour les matériels
+     * @returns Prix calculé (FCFA)
+     */
+    static calculerPrixColis({
+        typeProduit,
+        typeCargaison,
+        poids,
+        distance,
+        degreToxicite,
+        natureMateriel
+    }: {
+        typeProduit: string;
+        typeCargaison: string;
+        poids: number;
+        distance: number;
+        degreToxicite?: number;
+        natureMateriel?: string;
+    }): number {
+        let prix = 0;
+        typeProduit = typeProduit.toLowerCase();
+        typeCargaison = typeCargaison.toLowerCase();
+        // Produit chimique aérien
+        if (typeProduit.includes("chimique") && typeCargaison === "aerienne") {
+            prix = poids * distance * 1000;
+        }
+        // Produit alimentaire maritime
+        else if (typeProduit.includes("alimentaire") && typeCargaison === "maritime") {
+            prix = poids * distance * 900;
+        }
+        // Autres
+        else {
+            prix = poids * distance * 300 + 5000;
+        }
+        // Prix minimum
+        if (prix < 10000) prix = 10000;
+        return Math.round(prix);
+    }
+
     private updatePrix() {
         this.prix = this.colis.reduce((total, c) => total + c.getPrix(), 0);
     }

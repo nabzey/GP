@@ -254,16 +254,22 @@
                                            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-sage-500 focus:border-sage-500">
                                 </div>
                             </div>
-                            
+                            <!-- Formulaire d'ajout de colis -->
+                            <div class="mt-6 p-4 bg-sage-50 rounded-xl border">
+                                <h4 class="text-md font-semibold mb-2 text-sage-700">Ajouter un colis à la cargaison</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-2">
+                                    <input type="text" id="colisTypeProduit" placeholder="Type produit (alimentaire, chimique, matériel...)" class="px-3 py-2 border rounded-md">
+                                    <input type="number" id="colisPoids" placeholder="Poids (kg)" min="1" class="px-3 py-2 border rounded-md">
+                                    <input type="text" id="colisNature" placeholder="Nature (fragile, incassable, toxicité...)" class="px-3 py-2 border rounded-md">
+                                </div>
+                                <button type="button" id="ajouterColisBtn" class="bg-sage-600 text-white px-4 py-2 rounded-lg hover:bg-sage-700">Ajouter le colis</button>
+                                <div id="listeColisAjoutes" class="mt-4">
+                                    <!-- Liste des colis ajoutés -->
+                                </div>
+                            </div>
                             <div class="flex justify-end space-x-4 pt-4">
-                                <button type="button" id="annulerModal" 
-                                        class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition-colors">
-                                    Annuler
-                                </button>
-                                <button type="submit" 
-                                        class="px-4 py-2 bg-sage-600 text-white rounded-md hover:bg-sage-700 transition-colors">
-                                    Créer
-                                </button>
+                                <button type="button" id="annulerModal" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition-colors">Annuler</button>
+                                <button type="submit" class="px-4 py-2 bg-sage-600 text-white rounded-md hover:bg-sage-700 transition-colors">Créer</button>
                             </div>
                         </form>
                     </div>
@@ -558,7 +564,7 @@
 
             let produitsAssocies = [];
             try {
-                const res = await fetch('/api/colis');
+                const res = await fetch('http://localhost:3001/colis');
                 const result = await res.json();
                 const tousLesColis = result.success ? result.data : (Array.isArray(result) ? result : []);
                 // Filtrer les colis par cargaison_id
@@ -758,7 +764,9 @@
             // Formulaire de création
             document.getElementById('formNouvelleCargaison').addEventListener('submit', async function(e) {
                 e.preventDefault();
-                
+                // Récupérer les colis associés à la cargaison (exemple: depuis un formulaire ou une variable globale)
+                // Ici, on suppose un tableau window.colisToAdd (à adapter selon votre logique)
+                const colisToAdd = window.colisToAdd || [];
                 const formData = {
                     numero: document.getElementById('numero').value,
                     typeCargaison: document.getElementById('typeCargaison').value,
@@ -770,9 +778,21 @@
                     dateArrivee: document.getElementById('dateArrivee').value,
                     prixParKg: parseInt(document.getElementById('prixParKg').value),
                     etat: 'en_attente',
-                    dateCreation: new Date().toISOString()
+                    dateCreation: new Date().toISOString(),
+                    // Ajout des colis à la cargaison
+                    colis: colisToAdd.map(colis => ({
+                        ...colis,
+                        // Calcul du prix côté front (pour affichage immédiat, le back recalculera pour cohérence)
+                        prix: calculerPrixColisFront({
+                            typeProduit: colis.typeProduit || colis.type_cargaison || '',
+                            typeCargaison: document.getElementById('typeCargaison').value,
+                            poids: colis.poids,
+                            distance: parseInt(document.getElementById('distance').value),
+                            degreToxicite: colis.degreToxicite,
+                            natureMateriel: colis.natureMateriel
+                        })
+                    }))
                 };
-
                 try {
                     const response = await fetch('http://localhost:3001/cargaisons', {
                         method: 'POST',
@@ -781,9 +801,7 @@
                         },
                         body: JSON.stringify(formData)
                     });
-
                     const result = await response.json();
-
                     if (result.success) {
                         showNotification('Cargaison créée avec succès', 'success');
                         closeModal('modalNouvelleCargaison');
@@ -798,11 +816,69 @@
                 }
             });
 
+            // Fonction JS pour calculer le prix d'un colis côté front (même logique que le back)
+            function calculerPrixColisFront({ typeProduit, typeCargaison, poids, distance, degreToxicite, natureMateriel }) {
+                let prix = 0;
+                typeProduit = (typeProduit || '').toLowerCase();
+                typeCargaison = (typeCargaison || '').toLowerCase();
+                if (typeProduit.includes('chimique') && typeCargaison === 'aerienne') {
+                    prix = poids * distance * 1000;
+                } else if (typeProduit.includes('alimentaire') && typeCargaison === 'maritime') {
+                    prix = poids * distance * 900;
+                } else {
+                    prix = poids * distance * 300 + 5000;
+                }
+                if (prix < 10000) prix = 10000;
+                return Math.round(prix);
+            }
+
             // Mettre à jour l'heure toutes les minutes
             setInterval(() => {
                 const now = new Date();
                 document.getElementById('lastUpdate').textContent = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
             }, 60000);
+        });
+
+        window.colisToAdd = [];
+        function afficherColisAjoutes() {
+            const container = document.getElementById('listeColisAjoutes');
+            if (!window.colisToAdd.length) {
+                container.innerHTML = '<div class="text-gray-400 text-sm">Aucun colis ajouté.</div>';
+                return;
+            }
+            container.innerHTML = window.colisToAdd.map((colis, idx) => `
+                <div class="flex items-center justify-between py-2 border-b">
+                    <span class="font-medium text-sage-700">${colis.typeProduit || colis.type_cargaison} • ${colis.poids} kg • ${colis.natureMateriel || colis.degreToxicite || colis.nature || ''}</span>
+                    <button type="button" onclick="supprimerColis(${idx})" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+        function supprimerColis(idx) {
+            window.colisToAdd.splice(idx, 1);
+            afficherColisAjoutes();
+        }
+        document.getElementById('ajouterColisBtn').addEventListener('click', function() {
+            const typeProduit = document.getElementById('colisTypeProduit').value.trim();
+            const poids = parseFloat(document.getElementById('colisPoids').value);
+            const nature = document.getElementById('colisNature').value.trim();
+            if (!typeProduit || !poids || poids <= 0) {
+                showNotification('Veuillez renseigner le type et le poids du colis', 'warning');
+                return;
+            }
+            // Construction de l'objet colis
+            const colis = {
+                typeProduit,
+                poids,
+                natureMateriel: nature.includes('fragile') || nature.includes('incassable') ? nature : undefined,
+                degreToxicite: nature.match(/\d+/) ? parseInt(nature.match(/\d+/)[0]) : undefined,
+                nature
+            };
+            window.colisToAdd.push(colis);
+            afficherColisAjoutes();
+            // Reset champs
+            document.getElementById('colisTypeProduit').value = '';
+            document.getElementById('colisPoids').value = '';
+            document.getElementById('colisNature').value = '';
         });
     </script>
 </body>

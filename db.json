@@ -1,273 +1,440 @@
 {
- "users": [
-   {
-     "id": "1",
-     "username": "gestionnaire@gpdumonde.com",
-     "password": "1234"
-   }
- ],
- "cargaisons": [
-   {
-     "id": "CAR-2025-001",
-     "numero": "CAR-2025-001",
-     "poidsMax": 1200,
-     "type": "Maritime",
-     "lieu_depart": {
-       "nom": "Dakar",
-       "coordonnees": {
-         "latitude": 14.6928,
-         "longitude": -17.4467
-       }
-     },
-     "lieu_arriver": {
-       "nom": "Marseille",
-       "coordonnees": {
-         "latitude": 43.2965,
-         "longitude": 5.3698
-       }
-     },
-     "distance": 4000,
-     "date_depart": "2025-01-10T09:00:00Z",
-     "date_arrivee": "2025-01-12T18:00:00Z",
-     "etatAvancement": "en_attente",
-     "etatGlobal": "ferme",
-     "prix": 15000,
-     "colis": ["GP2025001234"]
-   },
-   {
-     "id": "CAR-2025-002",
-     "numero": "CAR-2025-002",
-     "poidsMax": 800,
-     "type": "Maritime",
-     "lieu_depart": {
-       "nom": "Dakar",
-       "coordonnees": {
-         "latitude": 14.6928,
-         "longitude": -17.4467
-       }
-     },
-     "lieu_arriver": {
-       "nom": "Paris",
-       "coordonnees": {
-         "latitude": 48.8566,
-         "longitude": 2.3522
-       }
-     },
-     "distance": 4200,
-     "date_depart": "2025-01-10T09:15:00Z",
-     "date_arrivee": "2025-01-20T14:20:00Z",
-     "etatAvancement": "arrive",
-     "etatGlobal": "ferme",
-     "prix": 12000,
-     "colis": ["GP2025005678"]
-   },
-   {
-     "id": "CAR-2025-003",
-     "numero": "CAR-2025-003",
-     "poidsMax": 1000,
-     "type": "Routiere",
-     "lieu_depart": {
-       "nom": "Dakar",
-       "coordonnees": {
-         "latitude": 14.6928,
-         "longitude": -17.4467
-       }
-     },
-     "lieu_arriver": {
-       "nom": "Saint-Louis",
-       "coordonnees": {
-         "latitude": 16.0379,
-         "longitude": -16.5158
-       }
-     },
-     "distance": 300,
-     "date_depart": "2025-01-18T08:00:00Z",
-     "date_arrivee": "2025-01-19T14:15:00Z",
-     "etatAvancement": "en_cours",
-     "etatGlobal": "ouvert",
-     "prix": 10000,
-     "colis": ["GP2025009876"]
-   },
-   {
-     "id": "CAR-2025-004",
-     "numero": "CAR-2025-004",
-     "poidsMax": 900,
-     "type": "Routiere",
-     "lieu_depart": {
-       "nom": "Dakar",
-       "coordonnees": {
-         "latitude": 14.6928,
-         "longitude": -17.4467
-       }
-     },
-     "lieu_arriver": {
-       "nom": "Thiès",
-       "coordonnees": {
-         "latitude": 14.7886,
-         "longitude": -16.9262
-       }
-     },
-     "distance": 70,
-     "date_depart": "2025-01-19T09:30:00Z",
-     "date_arrivee": "2025-01-20T16:45:00Z",
-     "etatAvancement": "arrive",
-     "etatGlobal": "ferme",
-     "prix": 10000,
-     "colis": ["GP2025003456"]
-   },
-   {
-     "id": "CAR-2025-005",
-     "numero": "CAR-2025-005",
-     "poidsMax": 1100,
-     "type": "Aerienne",
-     "lieu_depart": {
-       "nom": "Dakar",
-       "coordonnees": {
-         "latitude": 14.6928,
-         "longitude": -17.4467
-       }
-     },
-     "lieu_arriver": {
-       "nom": "Kaolack",
-       "coordonnees": {
-         "latitude": 14.1616,
-         "longitude": -16.0728
-       }
-     },
-     "distance": 200,
-     "date_depart": "2025-01-21T07:00:00Z",
-     "date_arrivee": "2025-01-22T11:20:00Z",
-     "etatAvancement": "en_cours",
-     "etatGlobal": "ouvert",
-     "prix": 12500,
-     "colis": ["GP2025007890"]
-   }
- ],
- "colis": [
-   {
-     "id": "GP2025001234",
-     "nombreColis": 2,
-     "poids": 2.5,
-     "typeProduit": "Produit Alimentaire",
-     "typeCargaison": "Maritime",
-     "etatColis": "en_attente",
-     "expediteur": {
-       "nom": "Diallo",
-       "prenom": "Amadou",
-       "telephone": "+221 77 123 45 67",
-       "adresse": "Médina, Dakar, Sénégal",
-       "email": "amadou.diallo@email.com"
-     },
-     "destinataire": {
-       "nom": "Sow",
-       "prenom": "Aramata",
-       "telephone": "+221 77 543 12 12",
-       "adresse": "Paris 13e, France"
-     },
-     "prix": 15000,
-     "cargaison_id": "CAR-2025-001",
-     "code": "GP2025001234",
-     "dateCreation": "2025-01-08T10:30:00Z"
-   },
-   {
-     "id": "GP2025005678",
-     "nombreColis": 1,
-     "poids": 1.2,
-     "typeProduit": "Vêtements",
-     "typeCargaison": "Maritime",
-     "etatColis": "recupere",
-     "expediteur": {
-       "nom": "Sall",
-       "prenom": "Fatou",
-       "telephone": "+221 76 987 65 43",
-       "adresse": "Plateau, Dakar, Sénégal",
-       "email": "fatou.sall@email.com"
-     },
-     "destinataire": {
-       "nom": "Martin",
-       "prenom": "Jean",
-       "telephone": "+33 7 89 12 34 56",
-       "adresse": "15e arrondissement, Paris, France"
-     },
-     "prix": 12000,
-     "cargaison_id": "CAR-2025-002",
-     "code": "GP2025005678",
-     "dateCreation": "2025-01-08T14:15:00Z"
-   },
-   {
-     "id": "GP2025003456",
-     "nombreColis": 3,
-     "poids": 1.8,
-     "typeProduit": "Vêtements et Accessoires",
-     "typeCargaison": "Routiere",
-     "etatColis": "arrive",
-     "expediteur": {
-       "nom": "Ba",
-       "prenom": "Moussa",
-       "telephone": "+221 70 234 56 78",
-       "adresse": "HLM, Dakar, Sénégal",
-       "email": null
-     },
-     "destinataire": {
-       "nom": "Faye",
-       "prenom": "Awa",
-       "telephone": "+221 76 345 67 89",
-       "adresse": "Centre ville, Thiès, Sénégal"
-     },
-     "prix": 10000,
-     "cargaison_id": "CAR-2025-004",
-     "code": "GP2025003456",
-     "dateCreation": "2025-01-17T09:20:00Z"
-   },
-   {
-     "id": "GP2025007890",
-     "nombreColis": 1,
-     "poids": 3.2,
-     "typeProduit": "Produits Cosmétiques",
-     "typeCargaison": "Aerienne",
-     "etatColis": "en_cours",
-     "expediteur": {
-       "nom": "Sarr",
-       "prenom": "Ibrahima",
-       "telephone": "+221 77 890 12 34",
-       "adresse": "Parcelles Assainies, Dakar, Sénégal",
-       "email": "ibrahima.sarr@email.com"
-     },
-     "destinataire": {
-       "nom": "Mbaye",
-       "prenom": "Fatou",
-       "telephone": "+221 75 456 78 90",
-       "adresse": "Médina Baye, Kaolack, Sénégal"
-     },
-     "prix": 12500,
-     "cargaison_id": "CAR-2025-005",
-     "code": "GP2025007890",
-     "dateCreation": "2025-01-19T16:45:00Z"
-   },
-   {
-     "id": "GP2025009876",
-     "nombreColis": 2,
-     "poids": 4.1,
-     "typeProduit": "Électronique",
-     "typeCargaison": "Routiere",
-     "etatColis": "en_cours",
-     "expediteur": {
-       "nom": "Ndiaye",
-       "prenom": "Cheikh",
-       "telephone": "+221 78 456 32 10",
-       "adresse": "Liberté 6, Dakar, Sénégal",
-       "email": "cheikh.ndiaye@email.com"
-     },
-     "destinataire": {
-       "nom": "Fall",
-       "prenom": "Mariama",
-       "telephone": "+221 77 654 98 32",
-       "adresse": "Sor, Saint-Louis, Sénégal"
-     },
-     "prix": 10000,
-     "cargaison_id": "CAR-2025-003",
-     "code": "GP2025009876",
-     "dateCreation": "2025-01-16T11:30:00Z"
-   }
- ]
+  "users": [
+    {
+      "id": "1",
+      "username": "gestionnaire@gpdumonde.com",
+      "password": "1234"
+    }
+  ],
+  "cargaisons": [
+    {
+      "id": "CAR-2025-001",
+      "numero": "CAR-2025-001",
+      "poidsMax": 1200,
+      "type": "Maritime",
+      "lieu_depart": {
+        "nom": "Dakar",
+        "coordonnees": {
+          "latitude": 14.6928,
+          "longitude": -17.4467
+        }
+      },
+      "lieu_arriver": {
+        "nom": "Marseille",
+        "coordonnees": {
+          "latitude": 43.2965,
+          "longitude": 5.3698
+        }
+      },
+      "distance": 4000,
+      "date_depart": "2025-01-10T09:00:00Z",
+      "date_arrivee": "2025-01-12T18:00:00Z",
+      "etatAvancement": "en_attente",
+      "etatGlobal": "ferme",
+      "prix": 15000,
+      "colis": [
+        "GP2025001234"
+      ]
+    },
+    {
+      "id": "CAR-2025-002",
+      "numero": "CAR-2025-002",
+      "poidsMax": 800,
+      "type": "Maritime",
+      "lieu_depart": {
+        "nom": "Dakar",
+        "coordonnees": {
+          "latitude": 14.6928,
+          "longitude": -17.4467
+        }
+      },
+      "lieu_arriver": {
+        "nom": "Paris",
+        "coordonnees": {
+          "latitude": 48.8566,
+          "longitude": 2.3522
+        }
+      },
+      "distance": 4200,
+      "date_depart": "2025-01-10T09:15:00Z",
+      "date_arrivee": "2025-01-20T14:20:00Z",
+      "etatAvancement": "arrive",
+      "etatGlobal": "ferme",
+      "prix": 12000,
+      "colis": [
+        "GP2025005678"
+      ]
+    },
+    {
+      "id": "CAR-2025-003",
+      "numero": "CAR-2025-003",
+      "poidsMax": 1000,
+      "type": "Routiere",
+      "lieu_depart": {
+        "nom": "Dakar",
+        "coordonnees": {
+          "latitude": 14.6928,
+          "longitude": -17.4467
+        }
+      },
+      "lieu_arriver": {
+        "nom": "Saint-Louis",
+        "coordonnees": {
+          "latitude": 16.0379,
+          "longitude": -16.5158
+        }
+      },
+      "distance": 300,
+      "date_depart": "2025-01-18T08:00:00Z",
+      "date_arrivee": "2025-01-19T14:15:00Z",
+      "etatAvancement": "en_cours",
+      "etatGlobal": "ouvert",
+      "prix": 10000,
+      "colis": [
+        "GP2025009876"
+      ]
+    },
+    {
+      "id": "CAR-2025-004",
+      "numero": "CAR-2025-004",
+      "poidsMax": 900,
+      "type": "Routiere",
+      "lieu_depart": {
+        "nom": "Dakar",
+        "coordonnees": {
+          "latitude": 14.6928,
+          "longitude": -17.4467
+        }
+      },
+      "lieu_arriver": {
+        "nom": "Thiès",
+        "coordonnees": {
+          "latitude": 14.7886,
+          "longitude": -16.9262
+        }
+      },
+      "distance": 70,
+      "date_depart": "2025-01-19T09:30:00Z",
+      "date_arrivee": "2025-01-20T16:45:00Z",
+      "etatAvancement": "arrive",
+      "etatGlobal": "ferme",
+      "prix": 10000,
+      "colis": [
+        "GP2025003456"
+      ]
+    },
+    {
+      "id": "CAR-2025-005",
+      "numero": "CAR-2025-005",
+      "poidsMax": 1100,
+      "type": "Aerienne",
+      "lieu_depart": {
+        "nom": "Dakar",
+        "coordonnees": {
+          "latitude": 14.6928,
+          "longitude": -17.4467
+        }
+      },
+      "lieu_arriver": {
+        "nom": "Kaolack",
+        "coordonnees": {
+          "latitude": 14.1616,
+          "longitude": -16.0728
+        }
+      },
+      "distance": 200,
+      "date_depart": "2025-01-21T07:00:00Z",
+      "date_arrivee": "2025-01-22T11:20:00Z",
+      "etatAvancement": "en_cours",
+      "etatGlobal": "ouvert",
+      "prix": 12500,
+      "colis": [
+        "GP2025007890"
+      ],
+      "etatCargaison": "ferme"
+    },
+    {
+      "id": "6876",
+      "numero": "123",
+      "typeCargaison": "maritime",
+      "poidsMax": 6,
+      "distance": 16,
+      "lieuDepart": "DAKAR",
+      "lieuArrivee": "ROME",
+      "dateDepart": "2025-08-16T20:21",
+      "dateArrivee": "2025-08-23T20:21",
+      "prixParKg": 300,
+      "etat": "en_attente",
+      "dateCreation": "2025-08-16T20:21:54.904Z",
+      "colis": [
+        {
+          "typeProduit": "VERRES",
+          "poids": 7,
+          "nature": "fragil",
+          "prix": 38600
+        }
+      ]
+    },
+    {
+      "id": "bd42",
+      "numero": "123",
+      "typeCargaison": "routiere",
+      "poidsMax": 6,
+      "distance": 16,
+      "lieuDepart": "DAKAR",
+      "lieuArrivee": "ROME",
+      "dateDepart": "2025-08-16T20:21",
+      "dateArrivee": "2025-08-23T20:21",
+      "prixParKg": 300,
+      "etat": "en_attente",
+      "dateCreation": "2025-08-16T20:22:08.778Z",
+      "colis": [
+        {
+          "typeProduit": "VERRES",
+          "poids": 7,
+          "nature": "fragil",
+          "prix": 38600
+        }
+      ]
+    },
+    {
+      "id": "6146",
+      "numero": "123",
+      "typeCargaison": "routiere",
+      "poidsMax": 6,
+      "distance": 16,
+      "lieuDepart": "DAKAR",
+      "lieuArrivee": "ROME",
+      "dateDepart": "2025-08-16T20:21",
+      "dateArrivee": "2025-08-23T20:21",
+      "prixParKg": 300,
+      "etat": "en_attente",
+      "dateCreation": "2025-08-16T20:22:16.449Z",
+      "colis": [
+        {
+          "typeProduit": "VERRES",
+          "poids": 7,
+          "nature": "fragil",
+          "prix": 38600
+        }
+      ]
+    },
+    {
+      "id": "f91d",
+      "numero": "123",
+      "typeCargaison": "aerienne",
+      "poidsMax": 9,
+      "distance": 500,
+      "lieuDepart": "DAKAR",
+      "lieuArrivee": "ROME",
+      "dateDepart": "2025-08-16T20:35",
+      "dateArrivee": "2025-08-23T20:35",
+      "prixParKg": 1200,
+      "etat": "en_attente",
+      "dateCreation": "2025-08-16T20:35:45.048Z",
+      "colis": [
+        {
+          "typeProduit": "verres",
+          "poids": 3,
+          "natureMateriel": "fragile",
+          "nature": "fragile",
+          "prix": 455000
+        }
+      ]
+    },
+    {
+      "id": "e660",
+      "numero": "123",
+      "typeCargaison": "aerienne",
+      "poidsMax": 9,
+      "distance": 500,
+      "lieuDepart": "DAKAR",
+      "lieuArrivee": "ROME",
+      "dateDepart": "2025-08-16T20:35",
+      "dateArrivee": "2025-08-23T20:35",
+      "prixParKg": 1200,
+      "etat": "en_attente",
+      "dateCreation": "2025-08-16T20:54:57.960Z",
+      "colis": [
+        {
+          "typeProduit": "verres",
+          "poids": 3,
+          "natureMateriel": "fragile",
+          "nature": "fragile",
+          "prix": 455000
+        }
+      ]
+    },
+    {
+      "id": "ddfc",
+      "numero": "12",
+      "typeCargaison": "routiere",
+      "poidsMax": 4,
+      "distance": 20,
+      "lieuDepart": "DAKAR",
+      "lieuArrivee": "thies",
+      "dateDepart": "2025-08-16T20:55",
+      "dateArrivee": "2025-08-17T20:55",
+      "prixParKg": 100,
+      "etat": "en_attente",
+      "dateCreation": "2025-08-16T20:57:02.001Z",
+      "colis": [
+        {
+          "typeProduit": "detergent",
+          "poids": 4,
+          "nature": "chimique",
+          "prix": 29000
+        }
+      ]
+    },
+    {
+      "id": "7f4e",
+      "numero": "12",
+      "typeCargaison": "routiere",
+      "poidsMax": 4,
+      "distance": 20,
+      "lieuDepart": "DAKAR",
+      "lieuArrivee": "thies",
+      "dateDepart": "2025-08-16T20:55",
+      "dateArrivee": "2025-08-17T20:55",
+      "prixParKg": 100,
+      "etat": "en_attente",
+      "dateCreation": "2025-08-16T20:57:03.277Z",
+      "colis": [
+        {
+          "typeProduit": "detergent",
+          "poids": 4,
+          "nature": "chimique",
+          "prix": 29000
+        }
+      ]
+    }
+  ],
+  "colis": [
+    {
+      "id": "GP2025001234",
+      "nombreColis": 2,
+      "poids": 2.5,
+      "typeProduit": "Produit Alimentaire",
+      "typeCargaison": "Maritime",
+      "etatColis": "en_attente",
+      "expediteur": {
+        "nom": "Diallo",
+        "prenom": "Amadou",
+        "telephone": "+221 77 123 45 67",
+        "adresse": "Médina, Dakar, Sénégal",
+        "email": "amadou.diallo@email.com"
+      },
+      "destinataire": {
+        "nom": "Sow",
+        "prenom": "Aramata",
+        "telephone": "+221 77 543 12 12",
+        "adresse": "Paris 13e, France"
+      },
+      "prix": 15000,
+      "cargaison_id": "CAR-2025-001",
+      "code": "GP2025001234",
+      "dateCreation": "2025-01-08T10:30:00Z"
+    },
+    {
+      "id": "GP2025005678",
+      "nombreColis": 1,
+      "poids": 1.2,
+      "typeProduit": "Vêtements",
+      "typeCargaison": "Maritime",
+      "etatColis": "recupere",
+      "expediteur": {
+        "nom": "Sall",
+        "prenom": "Fatou",
+        "telephone": "+221 76 987 65 43",
+        "adresse": "Plateau, Dakar, Sénégal",
+        "email": "fatou.sall@email.com"
+      },
+      "destinataire": {
+        "nom": "Martin",
+        "prenom": "Jean",
+        "telephone": "+33 7 89 12 34 56",
+        "adresse": "15e arrondissement, Paris, France"
+      },
+      "prix": 12000,
+      "cargaison_id": "CAR-2025-002",
+      "code": "GP2025005678",
+      "dateCreation": "2025-01-08T14:15:00Z"
+    },
+    {
+      "id": "GP2025003456",
+      "nombreColis": 3,
+      "poids": 1.8,
+      "typeProduit": "Vêtements et Accessoires",
+      "typeCargaison": "Routiere",
+      "etatColis": "arrive",
+      "expediteur": {
+        "nom": "Ba",
+        "prenom": "Moussa",
+        "telephone": "+221 70 234 56 78",
+        "adresse": "HLM, Dakar, Sénégal",
+        "email": null
+      },
+      "destinataire": {
+        "nom": "Faye",
+        "prenom": "Awa",
+        "telephone": "+221 76 345 67 89",
+        "adresse": "Centre ville, Thiès, Sénégal"
+      },
+      "prix": 10000,
+      "cargaison_id": "CAR-2025-004",
+      "code": "GP2025003456",
+      "dateCreation": "2025-01-17T09:20:00Z"
+    },
+    {
+      "id": "GP2025007890",
+      "nombreColis": 1,
+      "poids": 3.2,
+      "typeProduit": "Produits Cosmétiques",
+      "typeCargaison": "Aerienne",
+      "etatColis": "en_cours",
+      "expediteur": {
+        "nom": "Sarr",
+        "prenom": "Ibrahima",
+        "telephone": "+221 77 890 12 34",
+        "adresse": "Parcelles Assainies, Dakar, Sénégal",
+        "email": "ibrahima.sarr@email.com"
+      },
+      "destinataire": {
+        "nom": "Mbaye",
+        "prenom": "Fatou",
+        "telephone": "+221 75 456 78 90",
+        "adresse": "Médina Baye, Kaolack, Sénégal"
+      },
+      "prix": 12500,
+      "cargaison_id": "CAR-2025-005",
+      "code": "GP2025007890",
+      "dateCreation": "2025-01-19T16:45:00Z"
+    },
+    {
+      "id": "GP2025009876",
+      "nombreColis": 2,
+      "poids": 4.1,
+      "typeProduit": "Électronique",
+      "typeCargaison": "Routiere",
+      "etatColis": "en_cours",
+      "expediteur": {
+        "nom": "Ndiaye",
+        "prenom": "Cheikh",
+        "telephone": "+221 78 456 32 10",
+        "adresse": "Liberté 6, Dakar, Sénégal",
+        "email": "cheikh.ndiaye@email.com"
+      },
+      "destinataire": {
+        "nom": "Fall",
+        "prenom": "Mariama",
+        "telephone": "+221 77 654 98 32",
+        "adresse": "Sor, Saint-Louis, Sénégal"
+      },
+      "prix": 10000,
+      "cargaison_id": "CAR-2025-003",
+      "code": "GP2025009876",
+      "dateCreation": "2025-01-16T11:30:00Z"
+    }
+  ]
 }
