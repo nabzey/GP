@@ -4,11 +4,6 @@ export class Client extends Personne {
     constructor(id, nom, prenom, email, adresse, telephone) {
         super(id, nom, prenom, email, adresse, telephone);
     }
-    /**
-     * Recherche les cargaisons selon le type ou l'étape
-     * @param filtre { type?: string, etape?: string }
-     * @returns Liste des cargaisons filtrées
-     */
     async rechercherCargaisons(filtre) {
         const response = await fetch("/db.json");
         const data = await response.json();
@@ -21,11 +16,6 @@ export class Client extends Personne {
         }
         return cargaisons;
     }
-    /**
-     * Crée une nouvelle cargaison et l'ajoute à la liste
-     * @param cargaisonData Données de la cargaison à créer
-     * @returns true si succès, message d'erreur sinon
-     */
     async creerCargaison(cargaisonData) {
         const response = await fetch("/db.json");
         const data = await response.json();
@@ -54,20 +44,16 @@ export class Client extends Personne {
         // Autres produits acceptés partout
         return true;
     }
-    // Enregistrer un colis
     async enregistrerColis(colis, typeCargaison) {
         const response = await fetch("/db.json");
         const data = await response.json();
-        // Générer un code unique pour le colis
         colis.code = "COLIS-" + Math.random().toString(36).substr(2, 9).toUpperCase();
         colis.typeCargaison = typeCargaison;
         const cargaison = data.cargaisons.find((c) => c.typeCargaison === typeCargaison && c.etatGlobal === "OUVERT");
         if (cargaison) {
-            // Validation métier
             if (!Client.colisCompatibleAvecCargaison(colis, cargaison)) {
                 return "Erreur: Ce type de colis n'est pas compatible avec la cargaison sélectionnée.";
             }
-            // Calcul du prix selon le type de produit et de cargaison
             colis.prix = Cargaison.calculerPrixColis({
                 typeProduit: colis.typeProduit || colis.type_cargaison || "",
                 typeCargaison: typeCargaison,
@@ -101,9 +87,6 @@ export class Client extends Personne {
         }
         return "Code inexistant ou colis annulé";
     }
-    /**
-     * Utilitaire TypeScript pour créer une cargaison et rafraîchir la liste (à utiliser côté front)
-     */
     static async creerEtAfficherCargaison(client, cargaisonData, showNotification, updateAffichage) {
         const res = await client.creerCargaison(cargaisonData);
         if (res === true) {

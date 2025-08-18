@@ -17,7 +17,7 @@ export class Cargaison {
     private date_arrivee: Date;
     private colis: Colis[] = [];
 
-    // Ajout des propriétés pour API PHP
+    // Ajout des propriétés our API PHP
     private statut?: string;
     private etatCargaison?: string;
     private transporteur?: string;

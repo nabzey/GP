@@ -416,16 +416,30 @@ if (btnAjouterColis) {
       <h4 class='text-lg font-bold mb-4'>Ajouter un colis</h4>
       <form id='form-ajouter-colis' class='space-y-4'>
         <input type='text' name='id' placeholder='ID Colis' required class='w-full px-3 py-2 border rounded-lg'>
-        <input type='text' name='description' placeholder='Description' required class='w-full px-3 py-2 border rounded-lg'>
+        <input type='text' name='nature' placeholder='Nature' required class='w-full px-3 py-2 border rounded-lg'>
+        <input type='text' name='poids' placeholder='Poids' required class='w-full px-3 py-2 border rounded-lg'>
+        <input type='text' name='typeProduit' placeholder='Type de Produit' required class='w-full px-3 py-2 border rounded-lg'>
         <button type='submit' class='bg-green-600 text-white px-4 py-2 rounded-lg'>Ajouter</button>
       </form>
     `);
     setTimeout(() => {
       document.getElementById('form-ajouter-colis').onsubmit = async function(e) {
         e.preventDefault();
-        // TODO: fetch POST vers API pour ajouter un colis
-        alert('Colis ajouté !');
-        document.getElementById('popup-modal').style.display = 'none';
+        const id = e.target.id.value;
+        const description = e.target.description.value;
+        const response = await fetch('http://localhost:3001/colis', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ id, description })
+        });
+        if (response.ok) {
+          alert('Colis ajouté !');
+          document.getElementById('popup-modal').style.display = 'none';
+        } else {
+          alert('Erreur lors de l\'ajout du colis.');
+        }
       };
     }, 100);
   };

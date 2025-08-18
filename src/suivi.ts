@@ -123,8 +123,7 @@ function afficherColisDetails(colis: Colis): void {
     const containerTimeline = document.querySelector('#timeline-container');
     if (containerTimeline) {
         containerTimeline.innerHTML = '';
-        
-        colis.timeline.forEach(item => {
+        (Array.isArray(colis.timeline) ? colis.timeline : []).forEach(item => {
             const elementTimeline = creerElementTimeline(item);
             containerTimeline.appendChild(elementTimeline);
         });

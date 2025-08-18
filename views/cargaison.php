@@ -326,7 +326,6 @@
         let allCargaisons = [];
         let filteredCargaisons = [];
 
-        // Fonction pour obtenir l'icône selon le type
         function getTypeIcon(type) {
             switch (type.toLowerCase()) {
                 case 'maritime': return 'fas fa-ship';
@@ -412,14 +411,12 @@
             return distances[key] || 'N/A';
         }
 
-        // Fonction utilitaire pour extraire le pays (dernier mot après la dernière virgule)
         function extractCountry(str) {
             if (!str) return '';
             const parts = str.split(',');
             return parts[parts.length - 1].trim();
         }
 
-        // Fonction pour créer une ligne de tableau
         function createTableRow(cargaison) {
             const distance = calculateDistance(cargaison.lieuDepart || cargaison.origine, cargaison.lieuArrivee || cargaison.destination);
             const poidsMax = cargaison.poidsMax ? `${cargaison.poidsMax} kg` : 'N/A';
@@ -428,7 +425,7 @@
             const arriveePays = extractCountry(cargaison.lieuArrivee || cargaison.destination);
 
             return `
-                <tr>
+                <tr id="${cargaison.id}" class="hover:bg-gray-50 transition-colors">
                     <td class="px-6 py-4 whitespace-nowrap">
                         <div class="text-sm font-medium text-gray-900">${cargaison.numero || cargaison.id}</div>
                         <div class="text-sm text-gray-500">Créé le ${new Date(cargaison.dateCreation || Date.now()).toLocaleDateString('fr-FR')}</div>
@@ -461,7 +458,7 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <div class="flex space-x-2">
-                            <button onclick="viewCargaison('${cargaison.numero || cargaison.id}')" class="text-sage-600 hover:text-sage-800" title="Voir">
+                            <button onclick="viewCargaison('${cargaison.id}')" class="text-sage-600 hover:text-sage-800" title="Voir">
                                 <i class="fas fa-eye"></i>
                             </button>
                             <button onclick="editCargaison('${cargaison.numero || cargaison.id}')" class="text-blue-600 hover:text-blue-900" title="Modifier">
@@ -482,9 +479,18 @@
                     </td>
                 </tr>
             `;
+
+
+            const x = document.getElementById(cargaison.id);
+            if (x) {
+                x.addEventListener('click', () => {
+                    alert('kal')
+                    localStorage.setItem('cargoid', cargaison.id.toString());
+                });
+            }
+
         }
 
-        // Fonction pour afficher les cargaisons
         function displayCargaisons(cargaisons) {
             const tbody = document.getElementById('cargaisonTableBody');
             const container = document.getElementById('cargaisonsContainer');
@@ -504,7 +510,6 @@
             tbody.innerHTML = cargaisons.map(createTableRow).join('');
         }
 
-        // Fonction pour charger les cargaisons depuis l'API
         async function loadCargaisons() {
             const loading = document.getElementById('loading');
             const error = document.getElementById('error');
@@ -537,7 +542,6 @@
             }
         }
 
-        // Fonction pour appliquer les filtres
         function applyFilters() {
             const codeFilter = document.getElementById('searchCode').value.toLowerCase();
             const typeFilter = document.getElementById('filterType').value;
@@ -554,8 +558,8 @@
             displayCargaisons(filteredCargaisons);
         }
 
-        // Fonctions pour les actions
         async function viewCargaison(id) {
+          
             const cargaison = allCargaisons.find(c => (c.numero || c.id) === id);
             const modal = document.getElementById('modal-produits-cargaison');
             const contenu = document.getElementById('contenu-produits-cargaison');
@@ -564,46 +568,47 @@
 
             let produitsAssocies = [];
             try {
-                const res = await fetch('http://localhost:3001/colis');
+                const res = await fetch('http://localhost:3001/cargaisons/'+id );
                 const result = await res.json();
                 const tousLesColis = result.success ? result.data : (Array.isArray(result) ? result : []);
-                produitsAssocies = tousLesColis.filter(colis => colis.cargaison_id === id);
+                produitsAssocies =  result.colis
             } catch (error) {
                 console.error('Erreur lors du chargement des colis:', error);
             }
 
-            // Ajout de la localisation de la cargaison
-            let localisationHtml = '';
-            if (cargaison && cargaison.lieu_depart && cargaison.lieu_arriver && cargaison.lieu_depart.coordonnees && cargaison.lieu_arriver.coordonnees) {
-                localisationHtml = `<div id='map-cargaison' style='height:300px;' class='my-4 rounded-xl border'></div>`;
-                setTimeout(() => {
-                    if (window.L) {
-                        const mapCargaison = L.map('map-cargaison').setView([
-                            cargaison.lieu_depart.coordonnees.latitude,
-                            cargaison.lieu_depart.coordonnees.longitude
-                        ], 6);
-                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                            attribution: '© OpenStreetMap contributors'
-                        }).addTo(mapCargaison);
-                        L.marker([
-                            cargaison.lieu_depart.coordonnees.latitude,
-                            cargaison.lieu_depart.coordonnees.longitude
-                        ]).bindPopup('Départ').addTo(mapCargaison);
-                        L.marker([
-                            cargaison.lieu_arriver.coordonnees.latitude,
-                            cargaison.lieu_arriver.coordonnees.longitude
-                        ]).bindPopup('Arrivée').addTo(mapCargaison);
-                        L.polyline([
-                            [cargaison.lieu_depart.coordonnees.latitude, cargaison.lieu_depart.coordonnees.longitude],
-                            [cargaison.lieu_arriver.coordonnees.latitude, cargaison.lieu_arriver.coordonnees.longitude]
-                        ], { color: 'blue', weight: 3 }).addTo(mapCargaison);
-                        mapCargaison.fitBounds([
-                            [cargaison.lieu_depart.coordonnees.latitude, cargaison.lieu_depart.coordonnees.longitude],
-                            [cargaison.lieu_arriver.coordonnees.latitude, cargaison.lieu_arriver.coordonnees.longitude]
-                        ]);
-                    }
-                }, 300);
-            }
+           let localisationHtml = '';
+    if (cargaison && cargaison.lieu_depart.coordonnees && cargaison.lieu_arriver.coordonnees) {
+    localisationHtml = `<div id="map-cargaison" style="height:300px;" class="my-4 rounded-xl border"></div>`;
+    contenu.innerHTML = localisationHtml;
+    setTimeout(() => {
+        if (window.L) {
+            const mapCargaison = L.map('map-cargaison').setView([
+                cargaison.lieu_depart.coordonnees.latitude,
+                cargaison.lieu_depart.coordonnees.longitude
+            ], 6);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(mapCargaison);
+            L.marker([
+                cargaison.lieu_depart.coordonnees.latitude,
+                cargaison.lieu_depart.coordonnees.longitude
+            ]).bindPopup('Départ: ' + cargaison.lieu_depart.nom).addTo(mapCargaison);
+            L.marker([
+                cargaison.lieu_arriver.coordonnees.latitude,
+                cargaison.lieu_arriver.coordonnees.longitude
+            ]).bindPopup('Arrivée: ' + cargaison.lieu_arriver.nom).addTo(mapCargaison);
+            L.polyline([
+                [cargaison.lieu_depart.coordonnees.latitude, cargaison.lieu_depart.coordonnees.longitude],
+                [cargaison.lieu_arriver.coordonnees.latitude, cargaison.lieu_arriver.coordonnees.longitude]
+            ], { color: 'blue', weight: 3 }).addTo(mapCargaison);
+            mapCargaison.fitBounds([
+                [cargaison.lieu_depart.coordonnees.latitude, cargaison.lieu_depart.coordonnees.longitude],
+                [cargaison.lieu_arriver.coordonnees.latitude, cargaison.lieu_arriver.coordonnees.longitude]
+            ]);
+        }
+    }, 300);
+}
+
 
             if (!produitsAssocies.length) {
                 contenu.innerHTML = localisationHtml + `<div class="text-gray-500 text-center py-6">Aucun produit/colis associé à cette cargaison.</div>`;
@@ -754,11 +759,9 @@
                 return;
             }
 
-            // Ouvrir l'éditeur de statut
             editCargaison(id);
         }
 
-        // Gestion des modals
         function openModal(modalId) {
             document.getElementById(modalId).classList.remove('hidden');
         }
@@ -767,7 +770,6 @@
             document.getElementById(modalId).classList.add('hidden');
         }
 
-        // Fonction pour réinitialiser les filtres
         function resetFilters() {
             document.getElementById('searchCode').value = '';
             document.getElementById('filterType').value = '';
@@ -776,77 +778,75 @@
             displayCargaisons(filteredCargaisons);
         }
 
-        // Écouteurs d'événements
         document.addEventListener('DOMContentLoaded', function () {
-            // Charger les données
             loadCargaisons();
-
-            // Filtres en temps réel
             document.getElementById('searchCode').addEventListener('input', applyFilters);
             document.getElementById('filterType').addEventListener('change', applyFilters);
             document.getElementById('filterEtat').addEventListener('change', applyFilters);
             document.getElementById('resetFilters').addEventListener('click', resetFilters);
 
-            // Gestion des modals
             document.getElementById('nouvelleCargaisonBtn').addEventListener('click', () => openModal('modalNouvelleCargaison'));
             document.getElementById('creerCargaisonFromEmpty').addEventListener('click', () => openModal('modalNouvelleCargaison'));
             document.getElementById('annulerModal').addEventListener('click', () => closeModal('modalNouvelleCargaison'));
             document.getElementById('fermerDetailsModal').addEventListener('click', () => closeModal('modalDetailsCargaison'));
 
-            // Formulaire de création
-            document.getElementById('formNouvelleCargaison').addEventListener('submit', async function(e) {
-                e.preventDefault();
-                // Récupérer les colis associés à la cargaison (exemple: depuis un formulaire ou une variable globale)
-                // Ici, on suppose un tableau window.colisToAdd (à adapter selon votre logique)
-                const colisToAdd = window.colisToAdd || [];
-                const formData = {
-                    numero: document.getElementById('numero').value,
-                    typeCargaison: document.getElementById('typeCargaison').value,
-                    poidsMax: parseInt(document.getElementById('poidsMax').value),
-                    distance: parseInt(document.getElementById('distance').value),
-                    lieuDepart: document.getElementById('lieuDepart').value,
-                    lieuArrivee: document.getElementById('lieuArrivee').value,
-                    dateDepart: document.getElementById('dateDepart').value,
-                    dateArrivee: document.getElementById('dateArrivee').value,
-                    prixParKg: parseInt(document.getElementById('prixParKg').value),
-                    etat: 'en_attente',
-                    dateCreation: new Date().toISOString(),
-                    // Ajout des colis à la cargaison
-                    colis: colisToAdd.map(colis => ({
-                        ...colis,
-                        // Calcul du prix côté front (pour affichage immédiat, le back recalculera pour cohérence)
-                        prix: calculerPrixColisFront({
-                            typeProduit: colis.typeProduit || colis.type_cargaison || '',
-                            typeCargaison: document.getElementById('typeCargaison').value,
-                            poids: colis.poids,
-                            distance: parseInt(document.getElementById('distance').value),
-                            degreToxicite: colis.degreToxicite,
-                            natureMateriel: colis.natureMateriel
-                        })
-                    }))
-                };
-                try {
-                    const response = await fetch('http://localhost:3001/cargaisons', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify(formData)
-                    });
-                    const result = await response.json();
-                    if (result.success) {
-                        showNotification('Cargaison créée avec succès', 'success');
-                        closeModal('modalNouvelleCargaison');
-                        document.getElementById('formNouvelleCargaison').reset();
-                        loadCargaisons();
-                    } else {
-                        showNotification(result.message || 'Erreur lors de la création', 'error');
-                    }
-                } catch (error) {
-                    console.error('Erreur:', error);
-                    showNotification('Erreur lors de la création de la cargaison', 'error');
-                }
-            });
+         document.getElementById('formNouvelleCargaison').addEventListener('submit', async function(e) {
+         e.preventDefault();
+
+    const colisToAdd = window.colisToAdd || [];
+
+    const formData = {
+        numero: document.getElementById('numero').value,
+        typeCargaison: document.getElementById('typeCargaison').value,
+        poidsMax: parseInt(document.getElementById('poidsMax').value),
+        distance: parseInt(document.getElementById('distance').value),
+        lieuDepart: document.getElementById('lieuDepart').value,
+        lieuArrivee: document.getElementById('lieuArrivee').value,
+        dateDepart: document.getElementById('dateDepart').value,
+        dateArrivee: document.getElementById('dateArrivee').value,
+        prixParKg: parseInt(document.getElementById('prixParKg').value),
+        etat: 'en_attente',
+        dateCreation: new Date().toISOString(),
+        colis: colisToAdd.map(colis => ({
+            ...colis,natureMateriel: colis.natureMateriel || '',
+            degreToxicite: colis.degreToxicite || 0,
+            typeProduit: colis.typeProduit || colis.type_cargaison || '',
+            prix: calculerPrixColisFront({
+                typeProduit: colis.typeProduit || colis.type_cargaison || '',
+                typeCargaison: document.getElementById('typeCargaison').value,
+                poids: colis.poids,
+                distance: parseInt(document.getElementById('distance').value),
+                degreToxicite: colis.degreToxicite,
+                natureMateriel: colis.natureMateriel
+            })
+        }))
+    };
+
+    try {
+        const response = await fetch('http://localhost:3001/cargaisons', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        // ⚠️ json-server ne renvoie pas "success:true" par défaut
+        if (response.ok) {
+            showNotification('Cargaison créée avec succès', 'success');
+            closeModal('modalNouvelleCargaison');
+            document.getElementById('formNouvelleCargaison').reset();
+            window.colisToAdd = []; // reset des colis
+            loadCargaisons();
+        } else {
+            showNotification(result.message || 'Erreur lors de la création', 'error');
+        }
+    } catch (error) {
+        console.error('Erreur:', error);
+        showNotification('Erreur lors de la création de la cargaison', 'error');
+    }
+});
+
 
             // Fonction JS pour calculer le prix d'un colis côté front (même logique que le back)
             function calculerPrixColisFront({ typeProduit, typeCargaison, poids, distance, degreToxicite, natureMateriel }) {
@@ -901,17 +901,19 @@
             const colis = {
                 typeProduit,
                 poids,
-                natureMateriel: nature.includes('fragile') || nature.includes('incassable') ? nature : undefined,
-                degreToxicite: nature.match(/\d+/) ? parseInt(nature.match(/\d+/)[0]) : undefined,
+                natureMateriel: nature.includes('fragile') || nature.includes('incassable') ? nature : '',
+                degreToxicite: nature.match(/\d+/) ? parseInt(nature.match(/\d+/)[0]) : 0,
                 nature
             };
             window.colisToAdd.push(colis);
             afficherColisAjoutes();
-            // Reset champs
             document.getElementById('colisTypeProduit').value = '';
             document.getElementById('colisPoids').value = '';
             document.getElementById('colisNature').value = '';
         });
+
+        
     </script>
+
 </body>
 </html>
