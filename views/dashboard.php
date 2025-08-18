@@ -99,9 +99,6 @@
                     <div class="flex items-center justify-between">
                         <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
                         <div class="flex items-center space-x-4">
-                            <button class="bg-sage-700 text-white px-4 py-2 rounded-lg hover:bg-sage-800 transition-colors">
-                                + Nouvelle Cargaison
-                            </button>
                             <div class="flex items-center space-x-2">
                                 <span class="text-sm text-gray-500">Dernière mise à jour: 12:30</span>
                                 <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
@@ -181,50 +178,12 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <div class="bg-white rounded-2xl p-6 shadow-sm">
                         <h3 class="text-lg font-semibold text-gray-900 mb-4">Cargaisons Récentes</h3>
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-green-50 transition-colors">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-sage-100 rounded-lg flex items-center justify-center mr-3">
-                                        <span class="text-sage-700 font-semibold">MAR</span>
-                                    </div>
-                                    <div>
-                                        <p class="font-medium">CAR-2025-001</p>
-                                        <p class="text-sm text-gray-500">Maritime • Dakar → Marseille</p>
-                                    </div>
-                                </div>
-                                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">En cours</span>
-                            </div>
-                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-green-50 transition-colors">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-lime-100 rounded-lg flex items-center justify-center mr-3">
-                                        <span class="text-lime-700 font-semibold">AER</span>
-                                    </div>
-                                    <div>
-                                        <p class="font-medium">CAR-2025-002</p>
-                                        <p class="text-sm text-gray-500">Aérienne • Dakar → Paris</p>
-                                    </div>
-                                </div>
-                                <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">En attente</span>
-                            </div>
-                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-green-50 transition-colors">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mr-3">
-                                        <span class="text-emerald-700 font-semibold">ROU</span>
-                                    </div>
-                                    <div>
-                                        <p class="font-medium">CAR-2025-003</p>
-                                        <p class="text-sm text-gray-500">Routière • Dakar → Bamako</p>
-                                    </div>
-                                </div>
-                                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Arrivé</span>
-                            </div>
-                        </div>
+                        <ul id="cargaison-list"></ul>
                     </div>
-
                     <div class="bg-white rounded-2xl p-6 shadow-sm">
                         <h3 class="text-lg font-semibold text-gray-900 mb-4">Actions Rapides</h3>
                         <div class="grid grid-cols-2 gap-4">
-                            <button class="p-4 bg-sage-50 hover:bg-sage-100 rounded-xl transition-colors group">
+                            <button class="p-4 bg-sage-50 hover:bg-sage-100 rounded-xl transition-colors group" id="btn-creer-cargaison">
                                 <div class="w-8 h-8 bg-sage-700 rounded-lg flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                                     <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                                         <path d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5z"/>
@@ -232,15 +191,15 @@
                                 </div>
                                 <p class="text-sm font-medium text-gray-900">Créer Cargaison</p>
                             </button>
-                            <button class="p-4 bg-green-50 hover:bg-green-100 rounded-xl transition-colors group">
+                            <button class="p-4 bg-green-50 hover:bg-green-100 rounded-xl transition-colors group" id="btn-voir-colis">
                                 <div class="w-8 h-8 bg-green-700 rounded-lg flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                                     <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                                         <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                     </svg>
                                 </div>
-                                <p class="text-sm font-medium text-gray-900">Marquer Livré</p>
+                                <p class="text-sm font-medium text-gray-900">Voir tous les colis</p>
                             </button>
-                            <button class="p-4 bg-lime-50 hover:bg-lime-100 rounded-xl transition-colors group">
+                            <button class="p-4 bg-lime-50 hover:bg-lime-100 rounded-xl transition-colors group" id="btn-rechercher-colis">
                                 <div class="w-8 h-8 bg-lime-700 rounded-lg flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                                     <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                                         <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -248,7 +207,7 @@
                                 </div>
                                 <p class="text-sm font-medium text-gray-900">Rechercher Colis</p>
                             </button>
-                            <button class="p-4 bg-red-50 hover:bg-red-100 rounded-xl transition-colors group">
+                            <button class="p-4 bg-red-50 hover:bg-red-100 rounded-xl transition-colors group" id="btn-signaler-probleme">
                                 <div class="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                                     <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                                         <path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 6.75h.007v.008H12V6.75z"/>
@@ -287,6 +246,239 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- MODAL POPUP -->
+<div id="popup-modal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-30 z-50" style="display:none;">
+  <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-md relative">
+    <button id="popup-close" class="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-2xl">&times;</button>
+    <div id="popup-content"></div>
+  </div>
+</div>
+
+<script>
+function showPopup(contentHtml) {
+  document.getElementById('popup-content').innerHTML = contentHtml;
+  document.getElementById('popup-modal').style.display = 'flex';
+}
+document.getElementById('popup-close').onclick = function() {
+  document.getElementById('popup-modal').style.display = 'none';
+};
+
+// Fetch et affichage de la liste des cargaisons
+async function loadCargaisonList() {
+  try {
+    const response = await fetch('http://localhost:3001/cargaisons');
+    let cargaisons = await response.json();
+    cargaisons = cargaisons.slice(0, 3); // Afficher seulement les 3 premières cargaisons
+    const list = document.getElementById('cargaison-list');
+    if (!list) return;
+    list.innerHTML = '';
+    cargaisons.forEach(cargaison => {
+      const li = document.createElement('li');
+      li.className = "flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-green-50 transition-colors mb-2 cursor-pointer";
+      li.innerHTML = `
+        <div>
+          <p class="font-medium">${cargaison.numero || cargaison.id}</p>
+          <p class="text-sm text-gray-500">${cargaison.typeCargaison || cargaison.type} • ${cargaison.lieu_depart?.nom || ''} → ${cargaison.lieu_arriver?.nom || ''}</p>
+        </div>
+        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">${cargaison.etatGlobal || cargaison.etat_global}</span>
+      `;
+      li.onclick = function() {
+        showPopup(`
+          <h4 class='text-lg font-bold mb-2'>Détails de la cargaison</h4>
+          <p><b>Numéro:</b> ${cargaison.numero || cargaison.id}</p>
+          <p><b>Type:</b> ${cargaison.typeCargaison || cargaison.type}</p>
+          <p><b>État:</b> ${cargaison.etatGlobal || cargaison.etat_global}</p>
+          <p><b>Départ:</b> ${cargaison.lieu_depart?.nom || ''}</p>
+          <p><b>Arrivée:</b> ${cargaison.lieu_arriver?.nom || ''}</p>
+        `);
+      };
+      list.appendChild(li);
+    });
+  } catch (e) {
+    console.error('Erreur chargement liste cargaisons', e);
+  }
+}
+window.addEventListener('DOMContentLoaded', loadCargaisonList);
+
+// Actions rapides avec popup
+const actions = [
+  {selector: '.bg-sage-50', action: 'creer'},
+  {selector: '.bg-green-50', action: 'livrer'},
+  {selector: '.bg-lime-50', action: 'rechercher'},
+  {selector: '.bg-red-50', action: 'signaler'}
+];
+actions.forEach(({selector, action}) => {
+  document.querySelectorAll(selector).forEach(btn => {
+    btn.onclick = function() {
+      let html = '';
+      if (action === 'creer') {
+        html = `
+          <h4 class='text-lg font-bold mb-4'>Créer une cargaison</h4>
+          <form id='form-creer' class='space-y-4'>
+            <input type='text' name='numero' placeholder='Numéro' required class='w-full px-3 py-2 border rounded-lg'>
+            <input type='text' name='type' placeholder='Type' required class='w-full px-3 py-2 border rounded-lg'>
+            <button type='submit' class='bg-sage-700 text-white px-4 py-2 rounded-lg'>Valider</button>
+          </form>
+        `;
+      } else if (action === 'livrer') {
+        html = `
+          <h4 class='text-lg font-bold mb-4'>Marquer une cargaison comme livrée</h4>
+          <form id='form-livrer' class='space-y-4'>
+            <input type='text' name='numero' placeholder='Numéro de cargaison' required class='w-full px-3 py-2 border rounded-lg'>
+            <button type='submit' class='bg-green-700 text-white px-4 py-2 rounded-lg'>Valider</button>
+          </form>
+        `;
+      } else if (action === 'rechercher') {
+        html = `
+          <h4 class='text-lg font-bold mb-4'>Rechercher un colis</h4>
+          <form id='form-rechercher' class='space-y-4'>
+            <input type='text' name='colis' placeholder='ID Colis' required class='w-full px-3 py-2 border rounded-lg'>
+            <button type='submit' class='bg-lime-700 text-white px-4 py-2 rounded-lg'>Rechercher</button>
+          </form>
+        `;
+      } else if (action === 'signaler') {
+        html = `
+          <h4 class='text-lg font-bold mb-4'>Signaler un problème</h4>
+          <form id='form-signaler' class='space-y-4'>
+            <textarea name='probleme' placeholder='Décrivez le problème...' required class='w-full px-3 py-2 border rounded-lg'></textarea>
+            <button type='submit' class='bg-red-600 text-white px-4 py-2 rounded-lg'>Envoyer</button>
+          </form>
+        `;
+      }
+      showPopup(html);
+      setTimeout(() => {
+        if (action === 'creer') {
+          document.getElementById('form-creer').onsubmit = async function(e) {
+            e.preventDefault();
+            // TODO: fetch POST vers API pour créer cargaison
+            alert('Cargaison créée !');
+            document.getElementById('popup-modal').style.display = 'none';
+            loadCargaisonList();
+          };
+        }
+        if (action === 'livrer') {
+          document.getElementById('form-livrer').onsubmit = async function(e) {
+            e.preventDefault();
+            // TODO: fetch PUT/PATCH vers API pour livrer cargaison
+            alert('Cargaison marquée comme livrée !');
+            document.getElementById('popup-modal').style.display = 'none';
+            loadCargaisonList();
+          };
+        }
+        if (action === 'rechercher') {
+          document.getElementById('form-rechercher').onsubmit = async function(e) {
+            e.preventDefault();
+            alert('Colis recherché (fonction à compléter) !');
+            document.getElementById('popup-modal').style.display = 'none';
+          };
+        }
+        if (action === 'signaler') {
+          document.getElementById('form-signaler').onsubmit = async function(e) {
+            e.preventDefault();
+            alert('Problème signalé !');
+            document.getElementById('popup-modal').style.display = 'none';
+          };
+        }
+      }, 100);
+    };
+  });
+});
+
+// Bouton Créer Cargaison
+const btnCreer = document.getElementById('btn-creer-cargaison');
+if (btnCreer) {
+  btnCreer.onclick = function() {
+    showPopup(`
+      <h4 class='text-lg font-bold mb-4'>Créer une cargaison</h4>
+      <form id='form-creer' class='space-y-4'>
+        <input type='text' name='numero' placeholder='Numéro' required class='w-full px-3 py-2 border rounded-lg'>
+        <input type='text' name='type' placeholder='Type' required class='w-full px-3 py-2 border rounded-lg'>
+        <button type='submit' class='bg-sage-700 text-white px-4 py-2 rounded-lg'>Valider</button>
+      </form>
+    `);
+    setTimeout(() => {
+      document.getElementById('form-creer').onsubmit = async function(e) {
+        e.preventDefault();
+        // TODO: fetch POST vers API pour créer cargaison
+        alert('Cargaison créée !');
+        document.getElementById('popup-modal').style.display = 'none';
+        loadCargaisonList();
+      };
+    }, 100);
+  };
+}
+// Bouton Ajouter un colis
+const btnAjouterColis = document.querySelector('.w-full.bg-green-600');
+if (btnAjouterColis) {
+  btnAjouterColis.onclick = function() {
+    showPopup(`
+      <h4 class='text-lg font-bold mb-4'>Ajouter un colis</h4>
+      <form id='form-ajouter-colis' class='space-y-4'>
+        <input type='text' name='id' placeholder='ID Colis' required class='w-full px-3 py-2 border rounded-lg'>
+        <input type='text' name='description' placeholder='Description' required class='w-full px-3 py-2 border rounded-lg'>
+        <button type='submit' class='bg-green-600 text-white px-4 py-2 rounded-lg'>Ajouter</button>
+      </form>
+    `);
+    setTimeout(() => {
+      document.getElementById('form-ajouter-colis').onsubmit = async function(e) {
+        e.preventDefault();
+        // TODO: fetch POST vers API pour ajouter un colis
+        alert('Colis ajouté !');
+        document.getElementById('popup-modal').style.display = 'none';
+      };
+    }, 100);
+  };
+}
+// Bouton Voir tous les colis
+const btnVoirColis2 = document.querySelector('.w-full.bg-blue-600');
+if (btnVoirColis2) {
+  btnVoirColis2.onclick = function() {
+    showPopup(`
+      <h4 class='text-lg font-bold mb-4'>Tous les colis</h4>
+      <div id='colis-list2'>Chargement...</div>
+    `);
+    setTimeout(async () => {
+      try {
+        const response = await fetch('http://localhost:3001/colis');
+        const colis = await response.json();
+        const div = document.getElementById('colis-list2');
+        if (Array.isArray(colis) && colis.length > 0) {
+          div.innerHTML = '<ul>' + colis.map(c => `<li class='mb-2'>Colis #${c.id || c.numero} - ${c.description || ''}</li>`).join('') + '</ul>';
+        } else {
+          div.innerHTML = 'Aucun colis.';
+        }
+      } catch (e) {
+        document.getElementById('colis-list2').innerHTML = 'Erreur chargement colis.';
+      }
+    }, 300);
+  };
+}
+
+// Ajout d'un retour interactif pour chaque carte stats
+const stats = [
+  {selector: '.bg-gradient-to-r.from-sage-600', action: 'cargaisons'},
+  {selector: '.bg-gradient-to-r.from-green-600', action: 'colis-transit'},
+  {selector: '.bg-gradient-to-r.from-lime-600', action: 'livraisons'},
+  {selector: '.bg-gradient-to-r.from-emerald-600', action: 'revenus'}
+];
+stats.forEach(({selector, action}) => {
+  document.querySelectorAll(selector).forEach(card => {
+    card.style.cursor = 'pointer';
+    card.onclick = function() {
+      if (action === 'cargaisons') {
+        showPopup(`<h4 class='text-lg font-bold mb-4'>Cargaisons Actives</h4><p>Affichage des cargaisons actives (fonctionnalité à compléter).</p>`);
+      } else if (action === 'colis-transit') {
+        showPopup(`<h4 class='text-lg font-bold mb-4'>Colis en Transit</h4><p>Affichage des colis en transit (fonctionnalité à compléter).</p>`);
+      } else if (action === 'livraisons') {
+        showPopup(`<h4 class='text-lg font-bold mb-4'>Livraisons Réussies</h4><p>Statistiques et détails sur les livraisons réussies.</p>`);
+      } else if (action === 'revenus') {
+        showPopup(`<h4 class='text-lg font-bold mb-4'>Revenus ce Mois</h4><p>Détail des revenus du mois.</p>`);
+      }
+    };
+  });
+});
+</script>
             </div>
         </main>
     </div>

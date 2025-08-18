@@ -567,16 +567,48 @@
                 const res = await fetch('http://localhost:3001/colis');
                 const result = await res.json();
                 const tousLesColis = result.success ? result.data : (Array.isArray(result) ? result : []);
-                // Filtrer les colis par cargaison_id
                 produitsAssocies = tousLesColis.filter(colis => colis.cargaison_id === id);
             } catch (error) {
                 console.error('Erreur lors du chargement des colis:', error);
             }
 
+            // Ajout de la localisation de la cargaison
+            let localisationHtml = '';
+            if (cargaison && cargaison.lieu_depart && cargaison.lieu_arriver && cargaison.lieu_depart.coordonnees && cargaison.lieu_arriver.coordonnees) {
+                localisationHtml = `<div id='map-cargaison' style='height:300px;' class='my-4 rounded-xl border'></div>`;
+                setTimeout(() => {
+                    if (window.L) {
+                        const mapCargaison = L.map('map-cargaison').setView([
+                            cargaison.lieu_depart.coordonnees.latitude,
+                            cargaison.lieu_depart.coordonnees.longitude
+                        ], 6);
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '© OpenStreetMap contributors'
+                        }).addTo(mapCargaison);
+                        L.marker([
+                            cargaison.lieu_depart.coordonnees.latitude,
+                            cargaison.lieu_depart.coordonnees.longitude
+                        ]).bindPopup('Départ').addTo(mapCargaison);
+                        L.marker([
+                            cargaison.lieu_arriver.coordonnees.latitude,
+                            cargaison.lieu_arriver.coordonnees.longitude
+                        ]).bindPopup('Arrivée').addTo(mapCargaison);
+                        L.polyline([
+                            [cargaison.lieu_depart.coordonnees.latitude, cargaison.lieu_depart.coordonnees.longitude],
+                            [cargaison.lieu_arriver.coordonnees.latitude, cargaison.lieu_arriver.coordonnees.longitude]
+                        ], { color: 'blue', weight: 3 }).addTo(mapCargaison);
+                        mapCargaison.fitBounds([
+                            [cargaison.lieu_depart.coordonnees.latitude, cargaison.lieu_depart.coordonnees.longitude],
+                            [cargaison.lieu_arriver.coordonnees.latitude, cargaison.lieu_arriver.coordonnees.longitude]
+                        ]);
+                    }
+                }, 300);
+            }
+
             if (!produitsAssocies.length) {
-                contenu.innerHTML = `<div class="text-gray-500 text-center py-6">Aucun produit/colis associé à cette cargaison.</div>`;
+                contenu.innerHTML = localisationHtml + `<div class="text-gray-500 text-center py-6">Aucun produit/colis associé à cette cargaison.</div>`;
             } else {
-                contenu.innerHTML = produitsAssocies.map(p => `
+                contenu.innerHTML = localisationHtml + produitsAssocies.map(p => `
                     <div class="border-b py-3 last:border-b-0">
                         <div class="font-semibold text-sage-600">${p.id}</div>
                         <div class="text-gray-700">${p.type_cargaison} • ${p.poids} kg</div>

@@ -128,7 +128,6 @@ export class Cargaison {
             etatAvancement: cargaison.etatAvancement,
             etatGlobal: cargaison.etatGlobal,
             lieu_depart: cargaison.lieu_depart,
-            lieu_arriver: cargaison.lieu_arriver,
             date_depart: cargaison.date_depart,
             date_arrivee: cargaison.date_arrivee,
             colis: cargaison.colis
@@ -170,5 +169,32 @@ export class Cargaison {
     }
     getPrix() {
         return this.prix;
+    }
+    // Ajout d'un getter pour la compatibilité produit/cargaison
+    accepteTypeProduit(typeProduit) {
+        // Exemple de logique : chaque type de cargaison accepte certains types
+        const type = this.getTypeCargaison().toLowerCase();
+        typeProduit = typeProduit.toLowerCase();
+        if (type === 'routiere')
+            return ['materiel', 'alimentaire'].includes(typeProduit);
+        if (type === 'maritime')
+            return ['alimentaire', 'chimique'].includes(typeProduit);
+        if (type === 'aerienne')
+            return ['materiel', 'chimique'].includes(typeProduit);
+        return false;
+    }
+    getTypeCargaison() {
+        return typeof this.typeCargaison === 'string' ? this.typeCargaison : this.typeCargaison.toString();
+    }
+    getPoidsMax() {
+        return this.poidsMax;
+    }
+    getToxiciteMax() {
+        // Si la propriété existe
+        // @ts-ignore
+        return this['toxiciteMax'];
+    }
+    getLieuArriver() {
+        return this.lieu_arriver;
     }
 }
